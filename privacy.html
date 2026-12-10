@@ -4,21 +4,27 @@
 <title>Privacy policy: channels-hq scoreboard</title></head>
 <body style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5">
 <h1>Privacy policy: channels-hq scoreboard</h1>
-<p>Last updated: 10 December 2026.</p>
+<p>Last updated: 11 December 2026.</p>
 <h2>Who uses it</h2>
 <p>Only the owner of this site, for the YouTube channels they own. It is not a public service.</p>
 <h2>What it accesses</h2>
 <p>With the owner's consent, and only for the YouTube channels the owner owns:</p>
 <ul>
-<li><code>youtube.readonly</code> and <code>yt-analytics.readonly</code> (read-only): channel and video details and statistics, read once a week.</li>
+<li><code>youtube.readonly</code> and <code>yt-analytics.readonly</code> (read-only): channel and video details and statistics, read once a day.</li>
 <li><code>youtube</code>: to edit the owner's own videos (title, description, tags, category, language, made-for-kids and altered-content answers, embedding, licence, visibility and scheduled time, thumbnail, playlists) and, once YouTube's API audit has passed, to upload the owner's own videos.</li>
 <li><code>youtube.force-ssl</code>: to upload caption files the owner prepared for their own videos.</li>
 </ul>
-<p>Every edit or upload is first listed in a written plan that the owner reviews and approves; nothing changes without that approval. The tool never deletes videos, never changes monetisation settings, and never reads or changes anyone else's channel or data.</p>
+<p>Edit access is used only after the owner approves a written plan: each edit or upload is first listed in that plan, and nothing changes without the owner's approval of it. The tool never deletes videos, playlists or comments, never posts comments, never changes channel or monetisation settings, and never reads or changes anyone else's channel or data. These limits are also enforced in the code: any other API call is refused before it is sent.</p>
 <h2>What it stores and where</h2>
-<p>Aggregated channel and video statistics (views, watch time, retention, subscribers, impressions, click-through rate) and a log of each approved change (date, video, field, before and after) are written to the owner's private repository. Read-only sign-in tokens are kept only as encrypted secrets in the owner's private CI settings. Sign-in tokens with edit access are kept only on the owner's own computer, in a file only the owner's user account can read; they are never stored in the repository or in any log. No data is sold, shared or used for advertising.</p>
+<p>Aggregated channel and video statistics (views, watch time, retention, subscribers, impressions, click-through rate) and a log of each approved change (date, video, field, before and after) are written to the owner's private repository. Read-only sign-in tokens are kept only as encrypted secrets in the owner's private CI settings. Sign-in tokens with edit access are kept only in the macOS Keychain on the owner's own computer; they are never stored in the repository, in a file or in any log. No data is sold, shared or used for advertising.</p>
+<h2>Services that process this data</h2>
+<ul>
+<li><strong>GitHub</strong>: hosts the owner's private repository (statistics and change logs) and runs the daily read-only statistics job; stores the read-only tokens as encrypted secrets.</li>
+<li><strong>Anthropic</strong>: the owner uses Claude, an AI assistant, to read the statistics in the private repository and to prepare the plans the owner approves. It reads that data only in the owner's own sessions.</li>
+<li><strong>vidIQ</strong>: the owner's own vidIQ account, which the owner connected to their channels separately, is used for topic research. This tool sends no data to vidIQ.</li>
+</ul>
 <h2>Deleting stored data</h2>
-<p>The owner can delete the statistics and change logs from the private repository, and the token file from their computer, at any time. Revoking access (below) also makes every stored token useless.</p>
+<p>Statistics and change logs are kept in a private GitHub repository for as long as the tool is in use. If you revoke access or I stop using the tool, the tokens are deleted within 7 days and the repository with all its data within 30 days.</p>
 <h2>Revoking access</h2>
 <p>Access can be removed at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
 <h2>Google API Services</h2>
